@@ -284,6 +284,7 @@ All of these come from the original program; the port keeps them as they were.
 - **A perfect game skips GAME OVER.** If nobody gets a GOOD, BAD or MISS in the whole game, the machine goes straight back to the attract loop. It takes **two players**, and a demo can spoil it (see below). It is what is left of the SE's ending.
 - **The ending.** The program has an `ending` screen that only its developers' command line can open. It is not reproduced.
 - **A keyboard for its developers.** The program also reads a PC keyboard, which the cabinet does not have: F1, F2 and F3 are TEST, SERVICE and CLEAR, F4 changes the arrow skin, F5 turns Rush on and off, F6 the Sync code with speed 2, F12 ends the song with both players perfect, Esc goes back to the attract loop and Alt+X quits. The port leaves that keyboard out.
+- **Three BGAs with older numbers.** The BGAs of Pump Jump, I Will Accept You and Freestyle keep the numbers they had in the previous games inside their files (501, 506 and 308), so the program has a short list just to find those three.
 - **F2's tools on the disc.** The disc keeps F2's own conversion tools and packing scripts next to the BGAs.
 
 ### Original bugs kept on purpose

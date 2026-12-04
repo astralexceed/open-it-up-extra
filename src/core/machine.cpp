@@ -139,6 +139,11 @@ bool Machine::load_bga(LoadedBga& into, const std::string& res) {
   }
   std::optional<Bga> bga = parse_bga(*json);
   if (!bga) return false;
+  // The BGA's sprites and pictures live in its own DAT, extracted under the DAT's name. Three
+  // DATs keep a BGA named after the older numbering (10.DAT holds 501.BGA, 70.DAT 506.BGA and
+  // 72.DAT 308.BGA); the game maps those three by name, so the DAT is the container, never the
+  // name inside the BGA file.
+  bga->container = asset_key(res);
   into.bga = std::make_unique<Bga>(std::move(*bga));
   request_bga_assets(*into.bga, into.assets);
   while (const std::optional<std::string> request = into.assets.next_request()) {

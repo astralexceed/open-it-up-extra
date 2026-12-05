@@ -27,7 +27,8 @@ std::vector<std::string> tokens(const std::string& line) {
 void tile_quad(Gl2D& gl, const ExtraSheet& s, std::size_t i) {
   const Sp2Tile& t = s.tiles[i];
   const auto f = [](int v) { return static_cast<float>(v); };
-  gl.quad(s.textures[i].id, {f(t.x0), f(t.y1), t.u0, t.v0}, {f(t.x1), f(t.y1), t.u1, t.v0}, {f(t.x1), f(t.y0), t.u1, t.v1},
+  gl.tile(s.textures[i].id, s.textures[i].width, s.textures[i].height, {f(t.x0), f(t.y1), t.u0, t.v0},
+          {f(t.x1), f(t.y1), t.u1, t.v0}, {f(t.x1), f(t.y0), t.u1, t.v1},
           {f(t.x0), f(t.y0), t.u0, t.v1});
 }
 
@@ -118,7 +119,8 @@ void sheet_strip(Gl2D& gl, const ExtraSheet& s, std::size_t i, int top, int bott
   if (!s.has(i)) return;
   const Sp2Tile& t = s.tiles[i];
   const auto f = [](int v) { return static_cast<float>(v); };
-  gl.quad(s.textures[i].id, {f(t.x0), f(top), t.u0, t.v0}, {f(t.x1), f(top), t.u1, t.v0}, {f(t.x1), f(bottom), t.u1, t.v1},
+  gl.tile(s.textures[i].id, s.textures[i].width, s.textures[i].height, {f(t.x0), f(top), t.u0, t.v0},
+          {f(t.x1), f(top), t.u1, t.v0}, {f(t.x1), f(bottom), t.u1, t.v1},
           {f(t.x0), f(bottom), t.u0, t.v1});
 }
 

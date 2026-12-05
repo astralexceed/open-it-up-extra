@@ -1132,7 +1132,7 @@ void Machine::draw_judgment(Gl2D& gl, int slot) {
     for (int i = 0; i < 3; ++i) {
       const int digit = value % 10;
       const float u0 = static_cast<float>(digit % 8) * 0.125f, v0 = static_cast<float>(digit / 8) * 0.1875f + 0.375f;
-      gl.quad(ui_.event.id, {0, 48, u0, v0}, {0, 0, u0, v0 + 0.1875f}, {32, 0, u0 + 0.125f, v0 + 0.1875f}, {32, 48, u0 + 0.125f, v0});
+      gl.tile(ui_.event.id, ui_.event.width, ui_.event.height, {0, 48, u0, v0}, {0, 0, u0, v0 + 0.1875f}, {32, 0, u0 + 0.125f, v0 + 0.1875f}, {32, 48, u0 + 0.125f, v0});
       value /= 10;
       gl.translate(-26, 0);
     }
@@ -1150,7 +1150,7 @@ void Machine::draw_score(Gl2D& gl, int value) {
   for (int i = 0; i < 7; ++i) {
     const int digit = value % 10;
     const float u0 = static_cast<float>(digit % 8) * 0.125f, v0 = static_cast<float>(digit / 8) * 0.15234375f + 0.53125f;
-    gl.quad(ui_.font.id, {0, 39, u0, v0}, {0, 0, u0, v0 + 0.15234375f}, {32, 0, u0 + 0.125f, v0 + 0.15234375f},
+    gl.tile(ui_.font.id, ui_.font.width, ui_.font.height, {0, 39, u0, v0}, {0, 0, u0, v0 + 0.15234375f}, {32, 0, u0 + 0.125f, v0 + 0.15234375f},
             {32, 39, u0 + 0.125f, v0});
     value /= 10;
     gl.translate(-24, 0);
@@ -1185,13 +1185,14 @@ void Machine::draw_life(Gl2D& gl, int player) {
   }
   gl.color(1, 1, 1, lit);
   if ((steady_hud_ || phase_count_ % 2 != 0) && columns_[0].has(37)) {
-    const TextureId bar = columns_[0].textures[37].id;
+    const Texture& texture = columns_[0].textures[37];
+    const TextureId bar = texture.id;
     if (player == 0) {
       const auto x = static_cast<float>(k);
-      gl.quad(bar, {x, 32, u, 0.125f}, {x, 0, u, 0.25f}, {256, 0, 1, 0.25f}, {256, 32, 1, 0.125f});
+      gl.tile(bar, texture.width, texture.height, {x, 32, u, 0.125f}, {x, 0, u, 0.25f}, {256, 0, 1, 0.25f}, {256, 32, 1, 0.125f});
     } else {
       const auto x = static_cast<float>(n + 2);
-      gl.quad(bar, {x, 32, u, 0.125f}, {x, 0, u, 0.25f}, {-1, 0, 1, 0.25f}, {-1, 32, 1, 0.125f});
+      gl.tile(bar, texture.width, texture.height, {x, 32, u, 0.125f}, {x, 0, u, 0.25f}, {-1, 0, 1, 0.25f}, {-1, 32, 1, 0.125f});
     }
   }
   gl.color(1, 1, 1, 1);
